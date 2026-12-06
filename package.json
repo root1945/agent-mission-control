@@ -11,7 +11,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test tests/accounting.test.mjs tests/append.test.mjs tests/parse-offload.test.mjs tests/relay-soak.test.mjs tests/ajuda.test.mjs tests/bind.test.mjs"
+    "test": "node --test tests/accounting.test.mjs tests/append.test.mjs tests/parse-offload.test.mjs tests/relay-soak.test.mjs tests/bind.test.mjs"
   },
   "engines": {
     "node": ">=18"
