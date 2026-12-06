@@ -25,6 +25,8 @@ function argValue(flag) {
   return i > -1 ? process.argv[i + 1] : null;
 }
 const PORT = Number(argValue('--port') || process.env.PORT || 4173);
+const HOST = argValue('--host') || process.env.AMC_HOST || '127.0.0.1';
+const HOST_IS_LOCAL = ['127.0.0.1', '::1', 'localhost'].includes(HOST);
 const PROJECTS_DIR = argValue('--dir') || process.env.CLAUDE_PROJECTS_DIR || path.join(os.homedir(), '.claude', 'projects');
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const TOKEN = argValue('--token') || process.env.MISSION_CONTROL_TOKEN || null;
@@ -5008,8 +5010,10 @@ if (!isMainThread) {
   // a 77MB transcript over Tailscale into a hub busy parsing other appends needs
   // longer than that — and the stub it left behind was a mirror cut mid-line.
   server.requestTimeout = 2 * 3600e3;
-  server.listen(PORT, () => {
+  server.listen(PORT, HOST, () => {
     console.log(`Agent Mission Control → http://localhost:${PORT}`);
+    if (HOST_IS_LOCAL) console.log('Only this computer can open it. To receive relays from other machines, start with --host 0.0.0.0');
+    else console.log(`Open to the network on ${HOST}: any machine that can reach port ${PORT} here can read your transcripts, and no password is asked.`);
     console.log(`Watching transcripts in ${PROJECTS_DIR}`);
     console.log(`Session metadata: ${STATE_FILE}${metaReadOnly ? ' (READ-ONLY: recovered from corrupt state)' : ''}`);
     if (TOKEN) console.log('Relay/OTLP ingestion requires x-relay-token');

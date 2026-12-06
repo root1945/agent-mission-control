@@ -1,0 +1,24 @@
+#ajudaCamada { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
+.ajuda-selo {
+  position: absolute; left: 0; top: 0; width: 14px; height: 14px; padding: 0; pointer-events: auto;
+  border-radius: 50%; border: 1px solid #5eead4; background: #0b1220; color: #5eead4;
+  font: 700 9.5px/12px system-ui, sans-serif; text-align: center; cursor: help; opacity: .72;
+}
+.ajuda-selo:hover, .ajuda-selo:focus-visible { opacity: 1; background: #5eead4; color: #0b1220; outline: none; }
+.ajuda-selo.aviso { border-color: #fbbf24; color: #fbbf24; }
+.ajuda-selo.aviso:hover, .ajuda-selo.aviso:focus-visible { background: #fbbf24; color: #0b1220; }
+.ajuda-selo[hidden] { display: none; }
+#ajudaBalao {
+  position: fixed; z-index: 901; width: min(340px, calc(100vw - 16px)); padding: 12px 14px;
+  background: #101826; color: #e5e9f0; border: 1px solid #5eead4; border-radius: 10px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .6); font: 13px/1.5 system-ui, sans-serif;
+}
+#ajudaBalao[hidden] { display: none; }
+#ajudaBalao b { display: block; margin-bottom: 4px; font-size: 13.5px; color: #5eead4; }
+#ajudaBalao p { margin: 0; }
+#ajudaBalao .ajuda-aviso { margin-top: 8px; color: #fbbf24; font-size: 12.5px; }
+#ajudaChave {
+  background: none; border: 1px solid var(--line, #2a3345); color: var(--dim, #8a93a8);
+  border-radius: 7px; padding: 5px 10px; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+#ajudaChave.on { color: #5eead4; border-color: #5eead4; }

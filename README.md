@@ -102,7 +102,7 @@ npx github:evanchakrin/agent-mission-control
 Or clone and run directly — requires Node 18+, zero dependencies:
 
 ```bash
-node server.js [--port 4173] [--dir /path/to/.claude/projects]
+node server.js [--port 4173] [--host 127.0.0.1] [--dir /path/to/.claude/projects]
 ```
 
 ## What it shows
@@ -275,8 +275,8 @@ Codex CLI / Desktop rollouts under `~/.codex/sessions` are discovered automatica
 Run one dashboard (the hub). Every other machine relays its sessions to it:
 
 ```bash
-# hub (your main PC) — start with a shared secret
-node server.js --token <secret>
+# hub (your main PC) — start with a shared secret, and open it to the network
+node server.js --host 0.0.0.0 --token <secret>
 
 # every other machine — no UI, just forwards its local sessions to the hub
 npx github:evanchakrin/agent-mission-control --relay http://<hub-ip>:4173 --token <secret> --name office-pc
@@ -309,7 +309,7 @@ Copies itself to LocalAppData, starts hidden now and at every login, and (hub mo
 ## Notes
 
 - Each machine visualizes its own `~/.claude/projects` — run the server wherever the sessions run. Remote Control sessions work (they execute locally); cloud sessions don't (their transcripts never touch your disk).
-- Transcripts contain your full conversations with Claude. The server binds locally and adds no auth — don't expose the port beyond machines you trust.
+- Transcripts contain your full conversations with Claude. The server answers only on this computer (`127.0.0.1`) unless you start it with `--host 0.0.0.0`, and it adds no auth — don't expose the port beyond machines you trust.
 - **Watch-only by design.** Mission Control reads transcripts and never starts, stops, or steers an agent. It's an analytics layer, safe to point at production work.
 
 ## License
